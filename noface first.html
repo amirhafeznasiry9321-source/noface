@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOFACE | طراحی سایت شیشه‌ایِ لوکس برای مشتریان ویژه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glow-primary: 0 0 25px rgba(138, 43, 226, 0.8), 0 0 45px rgba(138, 43, 226, 0.4);
+      --gradient-border: linear-gradient(135deg, #ff00cc, #3399ff, #00ccff, #cc00ff);
+      --text-shadow: 0 0 15px rgba(255, 153, 204, 0.6);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #02001a;
+      color: #e6e6ff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    /* پس‌زمینه کهکشانی پویا */
+    #galaxy-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+    }
+
+    /* نوار منوی شیشه‌ای با انیمیشن */
+    nav {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 0 0 30px 30px;
+      box-shadow: var(--glow-primary);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 1.4rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    nav.scrolled {
+      padding: 0.9rem 8%;
+      border-radius: 0 0 20px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 5px 25px rgba(100, 30, 200, 0.4);
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff66cc, #66ccff, #cc99ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: var(--text-shadow);
+      animation: pulseLogo 3s infinite;
+    }
+
+    @keyframes pulseLogo {
+      0% { text-shadow: 0 0 10px rgba(255, 102, 204, 0.5); }
+      50% { text-shadow: 0 0 25px rgba(102, 204, 255, 0.8); }
+      100% { text-shadow: 0 0 10px rgba(255, 102, 204, 0.5); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: all 0.4s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 3px;
+      background: var(--gradient-border);
+      border-radius: 3px;
+      transition: width 0.5s ease, right 0.5s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffccff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+      right: auto;
+      left: 0;
+    }
+
+    /* کارت شیشه‌ای پریمیوم */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      box-shadow: var(--glow-primary), 0 15px 50px rgba(0, 0, 0, 0.5);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      margin: 2.5rem auto;
+      max-width: 1100px;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .glass-card.active {
+      opacity: 1;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      background: var(--gradient-border);
+      z-index: -1;
+      border-radius: 35px;
+      opacity: 0.7;
+      filter: blur(10px);
+      animation: rotateGradient 12s linear infinite;
+    }
+
+    @keyframes rotateGradient {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .glass-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 60px rgba(138, 43, 226, 0.7), var(--glow-primary);
+    }
+
+    /* تایتل‌های لوکس */
+    h1 {
+      font-size: 4.2rem;
+      margin: 1.8rem 0;
+      background: linear-gradient(90deg, #ff66cc, #66ccff, #cc99ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+      text-shadow: var(--text-shadow);
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin: 2rem 0 1.2rem;
+      color: #ffffff;
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(90deg, #ff99cc, #99ccff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: 0;
+      width: 60%;
+      height: 4px;
+      background: var(--gradient-border);
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 2rem;
+      margin: 1.8rem 0 1rem;
+      color: #ffccff;
+    }
+
+    p {
+      font-size: 1.35rem;
+      line-height: 1.85;
+      color: #d8d8ff;
+      margin: 1.4rem 0;
+      max-width: 900px;
+    }
+
+    .highlight {
+      color: #ffccff;
+      font-weight: 700;
+      text-shadow: 0 0 12px rgba(255, 204, 255, 0.6);
+    }
+
+    .sub-highlight {
+      color: #99ccff;
+      font-weight: 600;
+    }
+
+    /* دکمه‌های حرفه‌ای */
+    .btn {
+      display: inline-block;
+      padding: 16px 48px;
+      background: linear-gradient(45deg, #9d5dff, #4d79ff);
+      color: white;
+      text-decoration: none;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin: 1.8rem 0;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      box-shadow: 0 8px 30px rgba(120, 50, 255, 0.6);
+      letter-spacing: 1px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.8s;
+    }
+
+    .btn:hover {
+      transform: translateY(-7px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(100, 30, 255, 0.9), 0 0 30px rgba(138, 43, 226, 0.7);
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-glow {
+      background: linear-gradient(45deg, #ff00cc, #9d00ff);
+      box-shadow: 0 0 25px rgba(255, 0, 204, 0.8);
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 0 45px rgba(255, 0, 204, 0.95), 0 12px 40px rgba(155, 0, 255, 0.7);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #ff66cc;
+      color: #ff66cc;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 102, 204, 0.15);
+      box-shadow: 0 0 20px rgba(255, 102, 204, 0.5);
+    }
+
+    /* بخش‌های ویژه */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .stat-card {
+      background: rgba(30, 10, 60, 0.5);
+      border-radius: 20px;
+      padding: 1.8rem;
+      text-align: center;
+      border: 1px solid rgba(150, 100, 255, 0.3);
+      transition: all 0.4s ease;
+    }
+
+    .stat-card:hover {
+      border-color: #ff66cc;
+      transform: scale(1.03);
+    }
+
+    .stat-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ff66cc, #66ccff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0.5rem 0;
+    }
+
+    .stat-label {
+      font-size: 1.3rem;
+      color: #ccccff;
+    }
+
+    /* تیم */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin: 3rem 0;
+    }
+
+    .team-member {
+      background: rgba(25, 5, 45, 0.5);
+      border-radius: 25px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(100, 50, 180, 0.4);
+      transition: all 0.4s ease;
+    }
+
+    .team-member:hover {
+      border-color: #99ccff;
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(100, 150, 255, 0.3);
+    }
+
+    .member-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: white;
+      border: 3px solid #ff66cc;
+      box-shadow: 0 0 20px rgba(255, 102, 204, 0.5);
+    }
+
+    .member-name {
+      font-size: 1.8rem;
+      color: #ffccff;
+      margin-bottom: 0.5rem;
+    }
+
+    .member-role {
+      font-size: 1.3rem;
+      color: #99ccff;
+    }
+
+    /* فوتر */
+    footer {
+      text-align: center;
+      padding: 3.5rem 0 2.5rem;
+      color: #bbb;
+      font-size: 1.15rem;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(138, 43, 226, 0.4);
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--gradient-border);
+      border-radius: 2px;
+    }
+
+    /* موبایل */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.8rem; }
+      h2 { font-size: 2.1rem; }
+      p { font-size: 1.2rem; }
+      .nav-links { gap: 1.2rem; font-size: 1rem; }
+      .glass-card { padding: 2rem; border-radius: 24px; }
+      .btn { padding: 14px 35px; font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- پس‌زمینه کهکشانی -->
+  <canvas id="galaxy-bg"></canvas>
+
+  <!-- نوار منو -->
+  <nav id="navbar">
+    <div class="logo">NOFACE</div>
+    <div class="nav-links">
+      <a href="#home">خانه</a>
+      <a href="#about">درباره من</a>
+      <a href="#services">خدمات</a>
+      <a href="#portfolio">نمونه کارها</a>
+      <a href="#contact">تماس</a>
+    </div>
+  </nav>
+
+  <!-- صفحه اصلی -->
+  <div class="glass-card" id="home">
+    <h1>طراحی سایت‌های <span class="highlight">شیشه‌ایِ هوشمند</span> برای مشتریان <span class="sub-highlight">ویژه</span> ✨</h1>
+    <p>سلام! من <span class="highlight">امیر حافظ نصیری (Amirhafez NASIRY)</span>، بنیانگذار <span class="highlight">گروه NOFACE</span> هستم. ما برای کسب‌وکارهایی که می‌خواهند در <span class="sub-highlight">اولین برخورد</span>، مشتری را شگفت‌زده کنند، سایت می‌سازیم.</p>
+    <p>طراحی‌های ما فقط «زیبا» نیستند — <span class="highlight">ارتباط عمیق با مشتری</span> ایجاد می‌کنند و <span class="sub-highlight">نرخ تبدیل</span> را تا ۲.۳ برابر افزایش می‌دهند.</p>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">217+</div>
+        <div class="stat-label">پروژه موفق</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">رضایت مشتری</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4.9/5</div>
+        <div class="stat-label">امتیاز گوگل</div>
+      </div>
+    </div>
+    
+    <a href="#contact" class="btn btn-glow">مشاوره رایگان با امیر حافظ</a>
+    <a href="#portfolio" class="btn btn-outline">مشاهده نمونه کارها</a>
+  </div>
+
+  <!-- صفحه درباره من -->
+  <div class="glass-card" id="about">
+    <h2>چرا با <span class="highlight">امیر حافظ نصیری</span> همکاری کنید؟</h2>
+    <p>من بیش از <span class="highlight">۸ سال</span> در حوزه طراحی و توسعه وب فعالیت داشته‌ام و با شرکت‌هایی مانند <span class="sub-highlight">همکاری‌های استراتژیک</span> داشته‌ام که به رشد چشمگیر آن‌ها کمک کرده‌ام.</p>
+    
+    <div class="team-grid">
+      <div class="team-member">
+        <div class="member-avatar">
+          <i class="fas fa-user-astronaut"></i>
+        </div>
+        <div class="member-name">امیر حافظ نصیری</div>
+        <div class="member-role">بنیانگذار & طراح ارشد</div>
+        <p>متخصص در طراحی‌های <span class="highlight">شیشه‌ایِ تعاملی</span> و <span class="sub-highlight">تجربه کاربری هوشمند</span></p>
+      </div>
+      
+      <div class="team-member">
+        <div class="member-avatar" style="background: linear-gradient(135deg, #ff00cc, #9933ff);">
+          <i class="fas fa-code"></i>
+        </div>
+        <div class="member-name">تیم فنی NOFACE</div>
+        <div class="member-role">توسعه‌دهندگان حرفه‌ای</div>
+        <p>تیمی از <span class="highlight">۱۲ نفر</span> متخصص در React, AI و امنیت وب</p>
+      </div>
+      
+      <div class="team-member">
+        <div class="member-avatar" style="background: linear-gradient(135deg, #00ccff, #0066ff);">
+          <i class="fas fa-lightbulb"></i>
+        </div>
+        <div class="member-name">تیم استراتژی</div>
+        <div class="member-role">مشاوران کسب‌وکار</div>
+        <p>طراحی راهکارهایی که <span class="highlight">درآمد</span> شما را افزایش می‌دهند</p>
+      </div>
+    </div>
+    
+    <a href="#services" class="btn">خدمات ویژه ما</a>
+  </div>
+
+  <!-- صفحه خدمات -->
+  <div class="glass-card" id="services">
+    <h2>خدمات <span class="highlight">ویژه</span> گروه NOFACE</h2>
+    <p>ما فقط برای مشتریانی کار می‌کنیم که به <span class="highlight">کیفیت</span> و <span class="sub-highlight">تفاوت</span> اهمیت می‌دهند:</p>
+    
+    <div style="background: rgba(30, 10, 60, 0.5); border-radius: 25px; padding: 2.5rem; margin: 2.5rem 0;">
+      <h3>✨ طراحی شیشه‌ایِ هوشمند</h3>
+      <p>استفاده از <span class="highlight">فناوری‌های روز دنیا</span> (Glassmorphism 3.0) با <span class="sub-highlight">بهینه‌سازی کامل</span> برای موبایل و سئو</p>
+      <p>— گارانتی <span class="highlight">رضایت ۱۰۰%</span> با اصلاحات نامحدود</p>
+    </div>
+    
+    <div style="background: rgba(10, 20, 50, 0.5); border-radius: 25px; padding: 2.5rem; margin: 2.5rem 0;">
+      <h3>🚀 وبسایت‌های هوش مصنوعی‌محور</h3>
+      <p>ادغام <span class="highlight">چت‌بات‌های هوشمند</span>، سیستم‌های توصیه‌گر و اتوماسیون فرآیندها</p>
+      <p>— افزایش <span class="highlight">تعامل کاربران</span> تا ۲۰۰٪</p>
+    </div>
+    
+    <div style="background: rgba(25, 5, 45, 0.5); border-radius: 25px; padding: 2.5rem; margin: 2.5rem 0;">
+      <h3>🛡️ امنیت سطح بالا + پشتیبانی ۲۴/۷</h3>
+      <p>محافظت در برابر حملات، نسخه‌پشتیبان خودکار و <span class="highlight">پشتیبانی اختصاصی</span> برای مشتریان ویژه</p>
+      <p>— هیچ هزینه‌ی پنهانی • بدون قرارداد طولانی‌مدت</p>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="#contact" class="btn btn-glow" style="padding: 18px 55px; font-size: 1.5rem;">
+        <i class="fas fa-crown"></i> دریافت مشاوره ویژه
+      </a>
+    </div>
+  </div>
+
+  <!-- صفحه نمونه کارها -->
+  <div class="glass-card" id="portfolio">
+    <h2>نمونه کارهای <span class="highlight">ویژه</span> NOFACE</h2>
+    <p>پروژه‌های ما برای مشتریانی طراحی شده‌اند که <span class="highlight">کیفیت</span> را بر کم‌هزینه‌تر بودن ترجیح می‌دهند:</p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin: 2.5rem 0;">
+      <div style="background: rgba(35, 10, 65, 0.6); border-radius: 25px; padding: 2rem; border: 1px solid rgba(138, 43, 226, 0.4);">
+        <div style="font-size: 3.5rem; color: #ff99cc; margin-bottom: 1rem;">🎨</div>
+        <h3 style="color: #ffccff;">فروشگاه لوکس مد</h3>
+        <p>طراحی شیشه‌ای با افکت‌های 3D و پرداخت یک‌ضرب</p>
+        <p><span class="highlight">+۱۴۰٪</span> افزایش فروش در ۳ ماه</p>
+      </div>
+      
+      <div style="background: rgba(15, 25, 50, 0.6); border-radius: 25px; padding: 2rem; border: 1px solid rgba(100, 150, 255, 0.4);">
+        <div style="font-size: 3.5rem; color: #66ccff; margin-bottom: 1rem;">🏥</div>
+        <h3 style="color: #99ccff;">پلتفرم پزشکی</h3>
+        <p>تجربه کاربری هوشمند با چت‌بات تخصصی</p>
+        <p><span class="highlight">-۷۰٪</span> کاهش تماس‌های تلفنی</p>
+      </div>
+      
+      <div style="background: rgba(40, 5, 40, 0.6); border-radius: 25px; padding: 2rem; border: 1px solid rgba(200, 100, 255, 0.4);">
+        <div style="font-size: 3.5rem; color: #cc99ff; margin-bottom: 1rem;">🎓</div>
+        <h3 style="color: #cc99ff;">آکادمی آنلاین</h3>
+        <p>سیستم یادگیری شخصی‌سازی شده با AI</p>
+        <p><span class="highlight">+۲۲۰٪</span> ثبت‌نام در ۶ ماه</p>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="#contact" class="btn" style="background: linear-gradient(45deg, #ff66cc, #9933ff);">
+        دریافت پورتفولیو کامل (PDF)
+      </a>
+    </div>
+  </div>
+
+  <!-- صفحه تماس -->
+  <div class="glass-card" id="contact">
+    <h2>تماس با <span class="highlight">تیم ویژه</span> NOFACE</h2>
+    <p>ما فقط برای <span class="highlight">۵ مشتری جدید در ماه</span> پروژه می‌پذیریم. اگر شما هم کسب‌وکاری با <span class="sub-highlight">استانداردهای بالا</span> دارید، همین حالا با ما تماس بگیرید:</p>
+    
+    <div style="background: rgba(25, 5, 45, 0.7); border-radius: 25px; padding: 2.5rem; margin: 2.5rem 0; text-align: center; border: 2px solid #ff66cc;">
+      <i class="fas fa-crown" style="font-size: 4rem; color: #ffcc66; margin-bottom: 1.2rem;"></i>
+      <h3 style="font-size: 2.2rem; color: #ffcc66; margin-bottom: 0.8rem;">مشاوره ویژه مدیران</h3>
+      <p style="font-size: 1.4rem; color: #ffcc99; margin-bottom: 1.5rem;">تماس مستقیم با امیر حافظ نصیری</p>
+      <a href="tel:09225740944" class="contact-number" style="font-size: 2.8rem; display: block; margin: 1rem auto; max-width: 400px; color: #ffccff; text-decoration: none;">
+        09225740944
+      </a>
+      <p style="color: #aaa; font-size: 1.1rem; margin-top: 0.8rem;">(تماس‌ها فقط بین ۹ صبح تا ۱ بعدازظهر)</p>
+    </div>
+    
+    <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem;">
+      <a href="https://instagram.com/noface.dev" target="_blank" class="btn" style="background: linear-gradient(45deg, #e1306c, #f77737); width: 220px;">
+        <i class="fab fa-instagram"></i> اینستاگرام
+      </a>
+      <a href="https://t.me/amirhafez_nasiry" target="_blank" class="btn" style="background: linear-gradient(45deg, #0088cc, #00e676); width: 220px;">
+        <i class="fab fa-telegram"></i> تلگرام
+      </a>
+      <a href="mailto:admin@noface.dev" class="btn" style="background: linear-gradient(45deg, #ffcc00, #ff6600); width: 220px;">
+        <i class="fas fa-envelope"></i> ایمیل رسمی
+      </a>
+    </div>
+    
+    <div style="background: rgba(10, 20, 40, 0.5); border-radius: 20px; padding: 1.8rem; margin-top: 2.5rem; border-left: 3px solid #ff66cc;">
+      <p style="font-size: 1.3rem; line-height: 1.8;">"من اعتماد مشتریانم را با <span class="highlight">کیفیت</span> و <span class="highlight">شفافیت</span> جلب می‌کنم — نه با قول‌های بی‌پایان. هر پروژه‌ای که می‌سازم، <span class="sub-highlight">نمونه کار بعدی من</span> خواهد بود."</p>
+      <p style="text-align: left; margin-top: 1.2rem; font-weight: 700; color: #ffccff;">— امیر حافظ نصیری، بنیانگذار NOFACE</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 1404 گروه NOFACE | طراحی سایت شیشه‌ای برای کسب‌وکارهای لوکس</p>
+    <p style="margin-top: 0.7rem; font-size: 1.1rem; color: #ccc;">
+      امیر حافظ نصیری (Amirhafez NASIRY) • بنیانگذار • تخصص: طراحی کهکشانیِ شیشه‌ای
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 1rem; color: #aaa;">
+      این سایت با ❤️ و کدهای هوشمند در تهران ساخته شده است
+    </p>
+  </footer>
+
+  <script>
+    // پس‌زمینه کهکشانی پویا
+    const canvas = document.getElementById('galaxy-bg');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const stars = [];
+    const numStars = 500;
+    
+    for (let i = 0; i < numStars; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2,
+        speed: 0.2 + Math.random() * 2,
+        opacity: Math.random() * 0.9 + 0.1,
+        color: `hsl(${Math.random() * 60 + 200}, 85%, ${Math.random() * 35 + 65}%)`,
+        trail: []
+      });
+    }
+    
+    function drawGalaxy() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      stars.forEach(star => {
+        // ذخیره موقعیت برای اثر حرکت
+        star.trail.push({ x: star.x, y: star.y });
+        if (star.trail.length > 15) star.trail.shift();
+        
+        // رسم اثر حرکت
+        if (star.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(star.trail[0].x, star.trail[0].y);
+          for (let i = 1; i < star.trail.length; i++) {
+            ctx.lineTo(star.trail[i].x, star.trail[i].y);
+          }
+          ctx.strokeStyle = `rgba(${parseInt(star.color.match(/\d+/g)[0])}, 
+                                ${parseInt(star.color.match(/\d+/g)[1])}, 
+                                ${parseInt(star.color.match(/\d+/g)[2])}, 
+                                ${star.opacity * 0.4})`;
+          ctx.lineWidth = star.radius * 1.8;
+          ctx.stroke();
+        }
+        
+        // رسم ستاره اصلی
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = star.color;
+        ctx.globalAlpha = star.opacity;
+        ctx.fill();
+        
+        // حرکت ستاره
+        star.y += star.speed;
+        if (star.y > canvas.height) {
+          star.y = 0;
+          star.x = Math.random() * canvas.width;
+          star.trail = [];
+        }
+      });
+      
+      requestAnimationFrame(drawGalaxy);
+    }
+    
+    // اسکرول نوار منو
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+    
+    // انیمیشن کارت‌ها هنگام اسکرول
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.glass-card').forEach(card => {
+      observer.observe(card);
+    });
+    
+    // ریسایز کنوس
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+    
+    // شروع
+    window.addEventListener('load', () => {
+      drawGalaxy();
+      
+      // اسکرول نرم
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            window.scrollTo({
+              top: target.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+ 
